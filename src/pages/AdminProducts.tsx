@@ -43,6 +43,7 @@ const PERMANENT_CATEGORIES = [
   { id: "gardening", name: "Gardening" },
   { id: "computers-peripherals", name: "Computers & Peripherals" },
   { id: "cameras-accessories", name: "Cameras & Accessories" },
+  { id: "food", name: "Food" },
 ] as const;
 
 type CategoryId = (typeof PERMANENT_CATEGORIES)[number]["id"];
@@ -193,6 +194,15 @@ function normalizeCategoryId(raw?: string): CategoryId | "Uncategorized" {
       "camera and accessories",
       "camera",
       "cameras",
+    ],
+    food: [
+      "food",
+      "foods",
+      "groceries",
+      "grocery",
+      "food and groceries",
+      "food and beverages",
+      "snacks",
     ],
   };
 

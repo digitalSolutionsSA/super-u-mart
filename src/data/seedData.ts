@@ -67,6 +67,12 @@ export const defaultCategories: Category[] = [
     name: "Gardening",
     icon: "🏡",
     description: "Gardening tools and supplies",
+  },
+  {
+    id: "food",
+    name: "Food",
+    icon: "🍎",
+    description: "Groceries, snacks and pantry staples",
   }
 ];
 

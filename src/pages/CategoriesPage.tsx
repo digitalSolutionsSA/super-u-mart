@@ -25,6 +25,7 @@ const PERMANENT_CATEGORIES = [
   { id: "cellphones-tablets", name: "Cellphones & Tablets", icon: "📱" },
   { id: "computers-peripherals", name: "Computers & Peripherals", icon: "💻" },
   { id: "cameras-and-accessories", name: "Cameras & Accessories", icon: "📷" },
+  { id: "food", name: "Food", icon: "🍎" },
 ] as const;
 
 type UIProduct = {

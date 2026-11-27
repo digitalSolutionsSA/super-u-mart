@@ -21,6 +21,7 @@ const PERMANENT_CATEGORIES = [
   { id: "gardening", name: "Gardening" },
   { id: "computers-peripherals", name: "Computers & Peripherals" },
   { id: "cameras-accessories", name: "Cameras & Accessories" },
+  { id: "food", name: "Food" },
 ] as const;
 
 type CategoryId = (typeof PERMANENT_CATEGORIES)[number]["id"];

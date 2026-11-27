@@ -107,15 +107,34 @@ ${message}`
                 </h3>
 
                 <p>
-                  <strong>Phone:</strong> 084 988 8800
+                  <strong>Phone:</strong>{" "}
+                  <a href="tel:+27849888800" style={linkStyle}>084 988 8800</a>
                 </p>
 
                 <p>
-                  <strong>Email:</strong> superumartwebsite@gmail.com
+                  <strong>WhatsApp:</strong>{" "}
+                  <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                    084 988 8800
+                  </a>
                 </p>
 
                 <p>
-                  <strong>Location:</strong> 17a Telford Street, Duncanville, Vereeniging
+                  <strong>Email:</strong>{" "}
+                  <a href="mailto:superumartwebsite@gmail.com" style={{ ...linkStyle, wordBreak: "break-all" }}>
+                    superumartwebsite@gmail.com
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Location:</strong>{" "}
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=17a+Telford+Street,+Duncanville,+Vereeniging"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={linkStyle}
+                  >
+                    17a Telford Street, Duncanville, Vereeniging
+                  </a>
                 </p>
 
                 <div style={{ lineHeight: 1.8 }}>
@@ -133,7 +152,7 @@ ${message}`
                 <div style={{ marginTop: 25 }}>
                   <iframe
                     title="Super U Mart Location"
-                    src="https://www.google.com/maps?q=14+Telford+St,+Duncanville,+Vereeniging,+1939&z=15&output=embed"
+                    src="https://www.google.com/maps?q=17a+Telford+Street,+Duncanville,+Vereeniging,+1939&z=15&output=embed"
                     width="100%"
                     height="220"
                     style={{
@@ -232,6 +251,13 @@ ${message}`
     </>
   );
 }
+
+const linkStyle: React.CSSProperties = {
+  color: "#f97316",
+  fontWeight: 600,
+  textDecoration: "none",
+  cursor: "pointer",
+};
 
 const inputStyle: React.CSSProperties = {
   padding: "12px",

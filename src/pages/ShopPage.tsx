@@ -58,9 +58,28 @@ export default function ShopPage() {
       "Computers & Peripherals",
       "Cellphones & Tablets",
       "Cameras & Accessories",
+      "Food",
     ],
     []
   );
+
+  // One fixed icon per sidebar category, so every row looks the same
+  // (icons stored on categories in the database are ignored here).
+  const SHOP_CATEGORY_ICONS: Record<string, string> = {
+    "Kitchen and Home": "🍳",
+    "Tools & Hardware": "🛠️",
+    "Electronics & Gaming": "🎮",
+    "Baby Kids & Toys": "🧸",
+    "Sports & Outdoor": "🏕️",
+    "Car Accessories": "🚗",
+    "Bathroom & Accessories": "🛁",
+    "Gardening": "🏡",
+    "Lights & Solar": "💡",
+    "Computers & Peripherals": "💻",
+    "Cellphones & Tablets": "📱",
+    "Cameras & Accessories": "📷",
+    "Food": "🍎",
+  };
 
   const CATEGORY_ALIASES = useMemo(
     () => ({
@@ -164,6 +183,15 @@ export default function ShopPage() {
         "camera",
         "cameras",
       ],
+      "food": [
+        "food",
+        "foods",
+        "groceries",
+        "grocery",
+        "food-and-groceries",
+        "food-and-beverages",
+        "snacks",
+      ],
     }),
     []
   );
@@ -227,7 +255,7 @@ export default function ShopPage() {
           ...found,
           id: found?.id ?? key,
           name,
-          icon: found?.icon ?? "•",
+          icon: SHOP_CATEGORY_ICONS[name] ?? "•",
           key,
         };
       }
@@ -235,7 +263,7 @@ export default function ShopPage() {
       return {
         id: key,
         name,
-        icon: "•",
+        icon: SHOP_CATEGORY_ICONS[name] ?? "•",
         key,
       };
     });

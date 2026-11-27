@@ -2,6 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, MapPin, Clock } from 'lucide-react';
 
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=17a+Telford+Street,+Duncanville,+Vereeniging';
+
+const linkStyle: React.CSSProperties = { color: '#94a3b8', textDecoration: 'none', cursor: 'pointer' };
+
 function Footer() {
   return (
     <footer style={{ background: '#111d5e', color: '#94a3b8', marginTop: 'auto' }}>
@@ -43,15 +47,15 @@ function Footer() {
           </p>
 
           <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13 }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, display: 'flex', alignItems: 'center', gap: 8 }}>
               <MapPin size={14} />
               Vereeniging Industrial
-            </span>
+            </a>
 
-            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <a href="tel:+27849888800" style={{ ...linkStyle, display: 'flex', alignItems: 'center', gap: 8 }}>
               <Phone size={14} />
               084 988 8800
-            </span>
+            </a>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
               <Clock size={14} style={{ marginTop: 2 }} />
@@ -103,8 +107,14 @@ function Footer() {
           </p>
 
           <div style={{ marginTop: 12, fontSize: 13 }}>
-            <div><strong style={{ color: 'white' }}>WhatsApp:</strong> 084 988 8800</div>
-            <div><strong style={{ color: 'white' }}>Email:</strong> superumartwebsite@gmail.com</div>
+            <div>
+              <strong style={{ color: 'white' }}>WhatsApp:</strong>{' '}
+              <a href="https://wa.me/27849888800" target="_blank" rel="noopener noreferrer" style={linkStyle}>084 988 8800</a>
+            </div>
+            <div>
+              <strong style={{ color: 'white' }}>Email:</strong>{' '}
+              <a href="mailto:superumartwebsite@gmail.com" style={{ ...linkStyle, wordBreak: 'break-all' }}>superumartwebsite@gmail.com</a>
+            </div>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, BadgePercent, Flame, ShieldCheck, Store, Truck } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ProductModal from '../components/ProductModal';
@@ -19,6 +20,7 @@ const MARQUEE_CATEGORIES = [
   { id: 'gardening', name: 'Gardening', image: '/categories/gardening.png' },
   { id: 'computers-peripherals', name: 'Computers & Peripherals', image: '/categories/computers-peripherals.png' },
   { id: 'cameras-and-accessories', name: 'Cameras & Accessories', image: '/categories/cameras-and-accessories.png' },
+  { id: 'food', name: 'Food', image: '/categories/food.webp' },
 ];
 
 function isOnSale(p: any): boolean {
@@ -289,22 +291,57 @@ export default function HomePage() {
 
       <section
         style={{
-          background: 'linear-gradient(135deg, #1a2e7a 0%, #111d5e 60%, #1a2e7a 100%)',
+          background: '#0c1547',
           position: 'relative',
           overflow: 'hidden',
-          minHeight: isMobile ? 'auto' : 560,
+          minHeight: isMobile ? 'auto' : 600,
           display: 'flex',
           alignItems: 'center',
         }}
       >
+        {/* Warehouse photo */}
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            backgroundImage: 'url(https://images.unsplash.com/photo-1553413077-190dd305871c?w=1400&q=60)',
+            backgroundImage: "url('/categories/warehouse-bg.png')",
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            opacity: 0.15,
+            opacity: 0.35,
+          }}
+        />
+        {/* Navy wash: solid behind the text, lighter on the right */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: isMobile
+              ? 'linear-gradient(180deg, rgba(12,21,71,0.92) 0%, rgba(17,29,94,0.88) 100%)'
+              : 'linear-gradient(100deg, rgba(12,21,71,0.97) 0%, rgba(17,29,94,0.90) 45%, rgba(26,46,122,0.70) 100%)',
+          }}
+        />
+        {/* Soft orange glow */}
+        <div
+          style={{
+            position: 'absolute',
+            width: 620,
+            height: 620,
+            right: -180,
+            top: -220,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(249,115,22,0.28) 0%, rgba(249,115,22,0) 65%)',
+            pointerEvents: 'none',
+          }}
+        />
+        {/* Orange accent bar along the bottom */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 4,
+            background: 'linear-gradient(90deg, #f97316 0%, #fb923c 50%, rgba(249,115,22,0) 100%)',
           }}
         />
 
@@ -312,7 +349,7 @@ export default function HomePage() {
           style={{
             maxWidth: 1200,
             margin: '0 auto',
-            padding: isMobile ? '32px 16px' : isTablet ? '48px 20px' : '60px 24px',
+            padding: isMobile ? '36px 16px 40px' : isTablet ? '56px 20px' : '72px 24px',
             width: '100%',
             display: 'grid',
             gridTemplateColumns: isMobile || isTablet ? '1fr' : '1fr 1.05fr',
@@ -328,15 +365,31 @@ export default function HomePage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 8,
-                background: 'rgba(34,197,94,0.15)',
-                border: '1px solid rgba(34,197,94,0.4)',
-                borderRadius: 20,
-                padding: isMobile ? '6px 12px' : '6px 14px',
-                marginBottom: 20,
+                background: 'rgba(255,255,255,0.08)',
+                border: '1px solid rgba(255,255,255,0.18)',
+                borderRadius: 999,
+                padding: isMobile ? '6px 12px' : '7px 14px',
+                marginBottom: 22,
               }}
             >
-              <span style={{ width: 8, height: 8, background: '#22c55e', borderRadius: '50%' }} />
-              <span style={{ color: '#86efac', fontSize: isMobile ? 12 : 13, fontWeight: 600 }}>
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  background: '#22c55e',
+                  borderRadius: '50%',
+                  boxShadow: '0 0 0 4px rgba(34,197,94,0.22)',
+                }}
+              />
+              <span
+                style={{
+                  color: '#e2e8f0',
+                  fontSize: isMobile ? 11 : 12,
+                  fontWeight: 700,
+                  letterSpacing: 1.2,
+                  textTransform: 'uppercase',
+                }}
+              >
                 Wholesale stock available now
               </span>
             </div>
@@ -346,25 +399,28 @@ export default function HomePage() {
                 color: 'white',
                 fontFamily: 'Barlow Condensed, Barlow, sans-serif',
                 fontWeight: 900,
-                fontSize: isMobile ? 34 : isTablet ? 42 : 52,
-                lineHeight: isMobile ? 1 : 1.05,
+                fontSize: isMobile ? 40 : isTablet ? 50 : 62,
+                lineHeight: 1.02,
+                letterSpacing: -0.5,
                 margin: '0 0 18px',
-                maxWidth: isMobile ? '100%' : 560,
+                maxWidth: isMobile ? '100%' : 580,
               }}
             >
-              Simple wholesale ordering for everyday essentials.
+              Simple wholesale ordering for{' '}
+              <span style={{ color: '#f97316' }}>everyday essentials.</span>
             </h1>
 
             <p
               style={{
                 color: '#cbd5e1',
-                fontSize: isMobile ? 15 : 16,
-                lineHeight: 1.7,
-                margin: '0 0 28px',
-                maxWidth: 560,
+                fontSize: isMobile ? 15 : 17,
+                lineHeight: 1.65,
+                margin: '0 0 30px',
+                maxWidth: 520,
               }}
             >
-              Browse categories, add to cart, choose courier, pay securely.
+              Hardware, home, electronics, food and more at wholesale prices. Browse categories,
+              add to cart, choose courier or collection and pay securely.
             </p>
 
             <div
@@ -382,35 +438,91 @@ export default function HomePage() {
                   background: '#f97316',
                   color: 'white',
                   textDecoration: 'none',
-                  padding: isMobile ? '14px 20px' : '14px 32px',
-                  borderRadius: 10,
+                  padding: isMobile ? '15px 20px' : '15px 30px',
+                  borderRadius: 12,
                   fontWeight: 800,
+                  fontSize: 17,
+                  letterSpacing: 0.3,
                   fontFamily: 'Barlow Condensed, sans-serif',
-                  boxShadow: '0 14px 28px rgba(249,115,22,0.25)',
-                  textAlign: 'center',
+                  boxShadow: '0 16px 32px rgba(249,115,22,0.35)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
                   width: isMobile ? '100%' : 'auto',
                   boxSizing: 'border-box',
                 }}
               >
                 Start shopping
+                <ArrowRight size={18} />
               </Link>
 
               <Link
-                to="/register"
+                to="/contact"
                 style={{
-                  background: 'rgba(255,255,255,0.1)',
+                  background: 'transparent',
                   color: 'white',
-                  padding: isMobile ? '14px 20px' : '14px 32px',
-                  borderRadius: 10,
-                  border: '2px solid rgba(255,255,255,0.25)',
+                  padding: isMobile ? '15px 20px' : '15px 30px',
+                  borderRadius: 12,
+                  border: '1.5px solid rgba(255,255,255,0.35)',
                   textDecoration: 'none',
-                  textAlign: 'center',
+                  fontWeight: 800,
+                  fontSize: 17,
+                  letterSpacing: 0.3,
+                  fontFamily: 'Barlow Condensed, sans-serif',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
                   width: isMobile ? '100%' : 'auto',
                   boxSizing: 'border-box',
                 }}
               >
-                Create wholesale account
+                <Store size={18} />
+                Become a reseller
               </Link>
+            </div>
+
+            {/* Trust strip */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(3, auto)',
+                justifyContent: 'start',
+                gap: isMobile ? '14px 12px' : '0 28px',
+                marginTop: isMobile ? 28 : 40,
+                paddingTop: isMobile ? 22 : 26,
+                borderTop: '1px solid rgba(255,255,255,0.12)',
+              }}
+            >
+              {[
+                { Icon: BadgePercent, title: 'Bulk pricing', sub: 'Save when you buy more' },
+                { Icon: Truck, title: 'Courier or collect', sub: 'From Vereeniging' },
+                { Icon: ShieldCheck, title: 'Secure checkout', sub: 'Safe online payment' },
+              ].map(({ Icon, title, sub }) => (
+                <div key={title} style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                  <div
+                    style={{
+                      width: 38,
+                      height: 38,
+                      flex: '0 0 38px',
+                      borderRadius: 10,
+                      background: 'rgba(249,115,22,0.14)',
+                      border: '1px solid rgba(249,115,22,0.35)',
+                      color: '#fb923c',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Icon size={18} />
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ color: 'white', fontWeight: 800, fontSize: 14, lineHeight: 1.2 }}>{title}</div>
+                    <div style={{ color: '#94a3b8', fontSize: 12, lineHeight: 1.3 }}>{sub}</div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -437,13 +549,29 @@ export default function HomePage() {
                 flexWrap: 'wrap',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: 30,
+                    height: 30,
+                    borderRadius: 9,
+                    background: '#fff7ed',
+                    color: '#ea580c',
+                  }}
+                >
+                  <Flame size={16} />
+                </span>
                 <h3 style={{ margin: 0, fontWeight: 900, color: '#0f172a', letterSpacing: -0.2 }}>
                   Featured deals
                 </h3>
-                <span style={{ fontSize: 12, color: '#64748b', fontWeight: 800 }}>
-                  {saleItems.length > 0 ? `${slideIndex + 1} / ${saleItems.length}` : '0 / 0'}
-                </span>
+                {saleItems.length > 0 && (
+                  <span style={{ fontSize: 12, color: '#64748b', fontWeight: 800 }}>
+                    {`${slideIndex + 1} / ${saleItems.length}`}
+                  </span>
+                )}
               </div>
 
               {saleItems.length > 1 && (
@@ -859,14 +987,54 @@ export default function HomePage() {
             ) : (
               <div
                 style={{
-                  padding: 18,
-                  borderRadius: 12,
-                  border: '1px dashed #cbd5e1',
-                  color: '#64748b',
-                  fontWeight: 700,
+                  padding: isMobile ? '24px 16px' : '32px 24px',
+                  borderRadius: 16,
+                  background: 'linear-gradient(135deg, #f8fafc 0%, #fff7ed 100%)',
+                  border: '1px solid #e2e8f0',
+                  textAlign: 'center',
                 }}
               >
-                No sale or featured items found.
+                <div style={{ fontWeight: 900, fontSize: 18, color: '#0f172a', marginBottom: 6 }}>
+                  New deals landing soon
+                </div>
+                <div style={{ color: '#64748b', fontSize: 14, marginBottom: 18 }}>
+                  In the meantime, browse our full range by category.
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+                  {MARQUEE_CATEGORIES.slice(0, 6).map((cat) => (
+                    <Link
+                      key={cat.id}
+                      to={`/shop?category=${cat.id}`}
+                      style={{
+                        padding: '8px 12px',
+                        borderRadius: 999,
+                        background: 'white',
+                        border: '1px solid #e2e8f0',
+                        color: '#1a2e7a',
+                        fontSize: 13,
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      {cat.name}
+                    </Link>
+                  ))}
+                </div>
+                <Link
+                  to="/shop"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    marginTop: 18,
+                    color: '#ea580c',
+                    fontWeight: 800,
+                    fontSize: 14,
+                    textDecoration: 'none',
+                  }}
+                >
+                  View all products <ArrowRight size={16} />
+                </Link>
               </div>
             )}
           </div>
