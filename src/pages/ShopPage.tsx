@@ -279,6 +279,23 @@ export default function ShopPage() {
     setSearchQuery(searchParams.get("q") || "");
   }, [searchParams]);
 
+  // Deep link from the product feed (/shop?product=<id>) opens that product.
+  const productParam = searchParams.get("product") || "";
+  useEffect(() => {
+    if (!productParam) return;
+    const match = products.find((p: any) => String(p.id) === productParam);
+    if (match) setSelectedProduct(match);
+  }, [productParam, products]);
+
+  const closeProduct = () => {
+    setSelectedProduct(null);
+    if (productParam) {
+      const next = new URLSearchParams(searchParams);
+      next.delete("product");
+      setSearchParams(next, { replace: true });
+    }
+  };
+
   const updateSearchParams = (nextCategoryKey: string, nextQuery: string) => {
     const next: Record<string, string> = {};
 
@@ -775,7 +792,7 @@ export default function ShopPage() {
             ...selectedProduct,
             collectionOnly: isCollectionOnlyProduct(selectedProduct),
           }}
-          onClose={() => setSelectedProduct(null)}
+          onClose={closeProduct}
         />
       )}
     </div>

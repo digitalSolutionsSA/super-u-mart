@@ -2,6 +2,11 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/products.xml"
+  to = "/.netlify/functions/product-feed"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

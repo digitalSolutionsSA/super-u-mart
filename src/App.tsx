@@ -9,6 +9,9 @@ import OrderSuccessPage from "./pages/OrderSuccessPage";
 import ContactPage from "./pages/ContactPage";
 import AboutPage from "./pages/AboutPage";
 import Disclaimer from "./pages/Disclaimer";
+import ReturnsPolicy from "./pages/ReturnsPolicy";
+import ShippingPolicy from "./pages/ShippingPolicy";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 import WholesaleAuth from "./pages/WholesaleAuth";
 
@@ -36,6 +39,9 @@ export default function App() {
       <Route path="/about" element={<AboutPage />} />
       <Route path="/deals" element={<DealsPage />} />
       <Route path="/disclaimer" element={<Disclaimer />} />
+      <Route path="/returns-policy" element={<ReturnsPolicy />} />
+      <Route path="/shipping-policy" element={<ShippingPolicy />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
       {/* Wholesale auth */}
       <Route path="/wholesale-auth" element={<WholesaleAuth />} />

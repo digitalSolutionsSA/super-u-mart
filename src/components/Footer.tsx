@@ -90,9 +90,16 @@ function Footer() {
             Support
           </h4>
 
-          <Link to="/disclaimer" style={{ display: 'block', color: '#94a3b8', fontSize: 13 }}>
-            Terms & Disclaimer
-          </Link>
+          {[
+            ['/returns-policy', 'Returns & Refunds Policy'],
+            ['/shipping-policy', 'Shipping & Delivery Policy'],
+            ['/privacy-policy', 'Privacy Policy'],
+            ['/disclaimer', 'Terms & Disclaimer'],
+          ].map(([path, label]) => (
+            <Link key={path} to={path} style={{ display: 'block', color: '#94a3b8', fontSize: 13, marginBottom: 8 }}>
+              {label}
+            </Link>
+          ))}
         </div>
 
         {/* For Resellers */}

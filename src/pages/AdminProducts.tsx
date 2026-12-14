@@ -9,8 +9,11 @@ import {
   ChevronUp,
   Tag,
   Minus,
+  Download,
 } from "lucide-react";
 import { useStore } from "../context/StoreContext";
+import { supabase } from "../lib/supabase";
+import { buildProductFeed, type FeedProductRow } from "../lib/productFeed";
 
 type Product = {
   id: string | number;
@@ -390,6 +393,51 @@ export default function AdminProducts() {
 
   const onAddProduct = () => navigate("/admin/products/new");
 
+  const [downloadingXml, setDownloadingXml] = useState(false);
+  const [xmlNotice, setXmlNotice] = useState<string | null>(null);
+
+  const onDownloadXml = async () => {
+    if (downloadingXml) return;
+    setDownloadingXml(true);
+    setActionError(null);
+    setXmlNotice(null);
+    try {
+      // Fetch raw rows (not the mapped store copy) so the file matches /products.xml exactly.
+      const rows: FeedProductRow[] = [];
+      const pageSize = 1000;
+      for (let from = 0; ; from += pageSize) {
+        const { data, error } = await supabase
+          .from("products")
+          .select("*")
+          .order("name", { ascending: true })
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        rows.push(...(data ?? []));
+        if (!data || data.length < pageSize) break;
+      }
+
+      const { body, count, skipped } = buildProductFeed(rows, window.location.origin);
+      const blob = new Blob([body], { type: "application/xml;charset=utf-8" });
+      const href = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = href;
+      a.download = `superumart-products-${new Date().toISOString().slice(0, 10)}.xml`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(href), 1000);
+
+      setXmlNotice(
+        `Downloaded ${count} product${count === 1 ? "" : "s"}.` +
+          (skipped ? ` ${skipped} left out because they have no image or price.` : "")
+      );
+    } catch (e: any) {
+      setActionError(e?.message || "Failed to build product XML.");
+    } finally {
+      setDownloadingXml(false);
+    }
+  };
+
   const onEdit = (id: Product["id"]) => {
     navigate(`/admin/products/edit/${id}`);
   };
@@ -639,19 +687,46 @@ export default function AdminProducts() {
               </div>
             </div>
 
-            <button
-              onClick={onAddProduct}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-extrabold text-white transition hover:brightness-110 active:scale-[0.99]"
-              style={{
-                background: ACCENT_ORANGE,
-                boxShadow: "0 12px 24px rgba(0,0,0,0.18)",
-                border: "1px solid rgba(255,255,255,0.14)",
-              }}
-            >
-              <Plus size={18} />
-              Add Product
-            </button>
+            <div className="flex items-center gap-3 flex-wrap">
+              <button
+                type="button"
+                onClick={onDownloadXml}
+                disabled={downloadingXml}
+                title="Download all products as an XML feed (Google Merchant / Facebook catalog format)"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-extrabold text-white transition hover:bg-white/15 active:scale-[0.99] disabled:opacity-60"
+                style={{
+                  background: "rgba(255,255,255,0.08)",
+                  border: "1px solid rgba(255,255,255,0.22)",
+                }}
+              >
+                <Download size={18} />
+                {downloadingXml ? "Preparing…" : "Download Product XML"}
+              </button>
+
+              <button
+                onClick={onAddProduct}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-extrabold text-white transition hover:brightness-110 active:scale-[0.99]"
+                style={{
+                  background: ACCENT_ORANGE,
+                  boxShadow: "0 12px 24px rgba(0,0,0,0.18)",
+                  border: "1px solid rgba(255,255,255,0.14)",
+                }}
+              >
+                <Plus size={18} />
+                Add Product
+              </button>
+            </div>
           </div>
+
+          {xmlNotice && (
+            <div
+              className="mt-4 rounded-xl px-4 py-3 text-sm font-bold text-white"
+              style={{ background: "rgba(34,197,94,0.15)", border: "1px solid rgba(34,197,94,0.35)" }}
+            >
+              {xmlNotice} The live feed for Google / Facebook is always at{" "}
+              <span className="underline">{window.location.origin}/products.xml</span>
+            </div>
+          )}
 
           {actionError && (
             <div

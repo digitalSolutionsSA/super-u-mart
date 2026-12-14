@@ -1253,6 +1253,18 @@ export default function CartPage() {
                   >
                     terms and disclaimer
                   </Link>
+                  ,{' '}
+                  <Link to="/returns-policy" style={{ color: '#f97316', fontWeight: 700, textDecoration: 'none' }}>
+                    returns policy
+                  </Link>
+                  ,{' '}
+                  <Link to="/shipping-policy" style={{ color: '#f97316', fontWeight: 700, textDecoration: 'none' }}>
+                    shipping policy
+                  </Link>{' '}
+                  and{' '}
+                  <Link to="/privacy-policy" style={{ color: '#f97316', fontWeight: 700, textDecoration: 'none' }}>
+                    privacy policy
+                  </Link>
                   .
                 </span>
               </label>
